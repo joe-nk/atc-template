@@ -5,9 +5,9 @@ using pl = pair<i64, i64>;
 template <class T> using vc = vector<T>;
 template <class T> using pqmin = priority_queue<T, vector<T>, greater<T>>;
 #define em emplace
-using Graph = vc<vc<pl>>;
-constexpr i64 INF = numeric_limits<i64>::max() / 4;
 
+
+constexpr i64 INF = numeric_limits<i64>::max() / 4;
 vc<i64> dijkstra(const vc<vc<pl>> &G, int s) {
   int n = G.size();
   vc<i64> d(n, INF);
