@@ -21,9 +21,25 @@ using pl=pair<i64,i64>;
 using pi=pair<i32,i32>;
 template<class T>using vc=vector<T>;
 template<class T>using pqmax=priority_queue<T>;
-template<class T>using pqmin=priority_queue<T,vector<T>,greater<T>>;
+template<class T>using pqmin=priority_queue<T,vc<T>,greater<T>>;
 template<class K,class V>using unmap=unordered_map<K,V>;
 template<class K>using unset = unordered_set<K>;
+constexpr i64 INF64 = numeric_limits<i64>::max() / 4;
+constexpr i32 INF32 = numeric_limits<i32>::max() / 4;
+constexpr i64 MOD = 998244353;
+constexpr i64 dx4[] = {-1, 0, 1, 0};
+constexpr i64 dy4[] = {0, 1, 0, -1};
+constexpr i64 dx8[] = {-1,-1,-1,0,0,1,1,1};
+constexpr i64 dy8[] = {-1,0,1,-1,1,-1,0,1};
+using vi = vc<i32>;
+using vl = vc<i64>;
+using vvi = vc<vi>;
+using vvl = vc<vl>;
+using vvll = vc<vc<i64>>;
+using vb = vc<bool>;
+using vs = vc<string>;
+using vpi = vc<pi>;
+using vpl = vc<pl>;
 #define rep4(i,a, b, c) for(i64 i=a;i<i64(b);i+=(c))
 #define rep3(i,a, b) rep4(i,a,b,1)
 #define rep2(i,a) rep4(i,0,a,1)
@@ -55,8 +71,8 @@ template<class K>using unset = unordered_set<K>;
 #define next_p(x) next_permutation(all(x))
 inline bool chmax(auto &a,const auto &b){return(a<b?a=b,1:0);}
 inline bool chmin(auto &a,const auto &b){return(a>b?a=b,1:0);}
-inline i64 LB(const auto &c,const auto &x){return ranges::lower_bound(c,x)-c.begin();}
-inline i64 UB(const auto &c,const auto &x){return ranges::upper_bound(c,x)-c.begin();}
+inline i64 LB(const auto &c,const auto &x){return lower_bound(all(c),x)-c.begin();}
+inline i64 UB(const auto &c,const auto &x){return upper_bound(all(c),x)-c.begin();}
 template<class T,class U>inline vc<T> prefixsum(const vc<U> &a,i32 off=1){vc<T> b(len(a)+off,0);partial_sum(all(a),b.begin()+off);return b;}
 template<class T>istream &operator>>(istream &in, vc<T> &a){for(T &x:a)in>>x;return in;}
 istream &operator>>(istream &in,i128 &a){string s;in>>s;bool n=0;a=0;for(char c:s){if(c=='-'){n=1;continue;}a=a*10+(c-'0');}if(n)a=-a;return in;}
